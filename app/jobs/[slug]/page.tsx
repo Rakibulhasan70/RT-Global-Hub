@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import { ApplyButton } from "@/components/apply-button";
 
 export default async function JobDetailPage({
   params,
@@ -72,12 +73,9 @@ export default async function JobDetailPage({
             <p className="mt-2 text-sm text-neutral-600">
               Create a profile once, then apply directly to this role.
             </p>
-            <Link
-              href={`/jobs/${job.slug}/apply`}
-              className="mt-5 block border border-neutral-950 bg-neutral-950 px-6 py-3 text-center text-sm font-medium text-white transition hover:bg-neutral-800"
-            >
-              Apply Now
-            </Link>
+            <div className="mt-5">
+              <ApplyButton jobId={job.id} jobSlug={job.slug} />
+            </div>
           </div>
         </div>
       </div>

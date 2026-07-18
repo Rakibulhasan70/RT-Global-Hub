@@ -1,5 +1,6 @@
-import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import { ApplyButton } from "@/components/apply-button";
+import Link from "next/link";
 
 export default async function JobsPage() {
   const supabase = await createClient();
@@ -36,21 +37,26 @@ export default async function JobsPage() {
         )}
 
         {jobs?.map((job) => (
-          <Link
+          <div
             key={job.id}
-            href={`/jobs/${job.slug}`}
-            className="flex flex-col justify-between gap-2 py-8 transition hover:bg-neutral-50 md:flex-row md:items-center md:px-4"
+            className="flex flex-col justify-between gap-4 py-8 md:flex-row md:items-center md:px-4"
           >
-            <div>
+            <Link href={`/jobs/${job.slug}`} className="flex-1 hover:bg-neutral-50">
               <h2 className="text-xl font-semibold">{job.title}</h2>
               <p className="mt-1 text-sm text-neutral-600">
                 {job.location} - {job.employment_type}
               </p>
+            </Link>
+          <div className="flex items-center gap-3">
+              <Link
+                href={`/jobs/${job.slug}`}
+                className="px-4 py-2.5 text-sm font-medium text-neutral-600 transition hover:text-neutral-950"
+              >
+                View details
+              </Link>
+              <ApplyButton jobId={job.id} jobSlug={job.slug} />
             </div>
-            <span className="text-sm font-medium text-neutral-950 underline underline-offset-4">
-              View details -&gt;
-            </span>
-          </Link>
+          </div>
         ))}
       </div>
     </main>

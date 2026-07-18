@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 
-export default function CandidateSignupPage() {
+export default function CandidateLoginPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const redirectTo = searchParams.get("redirect") || "/jobs";
   const supabase = createClient();
 
   const [email, setEmail] = useState("");
@@ -14,35 +16,23 @@ export default function CandidateSignupPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  async function handleSignup(e: React.FormEvent) {
+  async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
     setError("");
     setLoading(true);
 
-    const { data, error: signupError } = await supabase.auth.signUp({
+    const { error: loginError } = await supabase.auth.signInWithPassword({
       email,
       password,
     });
 
-    if (signupError) {
-      setError(signupError.message);
+    if (loginError) {
+      setError(loginError.message);
       setLoading(false);
       return;
     }
 
-    if (data.user) {
-      const { error: profileError } = await supabase
-        .from("candidates")
-        .insert({ id: data.user.id });
-
-      if (profileError) {
-        setError(profileError.message);
-        setLoading(false);
-        return;
-      }
-    }
-
-    router.push("/jobs");
+    router.push(redirectTo);
     router.refresh();
   }
 
@@ -51,15 +41,12 @@ export default function CandidateSignupPage() {
       <p className="text-sm font-semibold uppercase tracking-widest text-amber-700">
         Job Seekers
       </p>
-      <h1 className="mt-3 text-3xl font-bold tracking-tight">
-        Create your account
-      </h1>
+      <h1 className="mt-3 text-3xl font-bold tracking-tight">Log in</h1>
       <p className="mt-3 text-neutral-600">
-        Create an account, then fill in your details when you apply to a
-        role.
+        Log in to apply to open positions.
       </p>
 
-      <form onSubmit={handleSignup} className="mt-10 space-y-5">
+      <form onSubmit={handleLogin} className="mt-10 space-y-5">
         <div>
           <label className="block text-sm font-medium text-neutral-700">
             Email
@@ -79,7 +66,6 @@ export default function CandidateSignupPage() {
           <input
             type="password"
             required
-            minLength={6}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             className="mt-2 w-full border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
@@ -93,17 +79,17 @@ export default function CandidateSignupPage() {
           disabled={loading}
           className="w-full border border-neutral-950 bg-neutral-950 px-6 py-3 text-sm font-medium text-white transition hover:bg-neutral-800 disabled:opacity-50"
         >
-          {loading ? "Creating account..." : "Create Account"}
+          {loading ? "Logging in..." : "Log In"}
         </button>
       </form>
 
       <p className="mt-6 text-sm text-neutral-600">
-        Already have an account?{" "}
+        Don&apos;t have an account?{" "}
         <Link
-          href="/candidates/login"
+          href={`/candidates/signup?redirect=${encodeURIComponent(redirectTo)}`}
           className="font-medium text-neutral-950 underline underline-offset-4"
         >
-          Log in
+          Sign up
         </Link>
       </p>
     </main>
