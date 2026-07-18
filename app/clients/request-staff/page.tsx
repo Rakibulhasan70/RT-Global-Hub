@@ -14,6 +14,9 @@ export default function RequestStaffPage() {
     email: "",
     phone: "",
     address: "",
+    city: "",
+    state: "",
+    zip: "",
     start_date: "",
     days_hours: "",
     expected_length: "",
@@ -96,9 +99,7 @@ export default function RequestStaffPage() {
           <div className="mt-4 space-y-5">
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
-                <label className={labelClass}>
-                  Purchase Order Number
-                </label>
+                <label className={labelClass}>Purchase Order Number</label>
                 <input
                   type="text"
                   value={form.purchase_order_number}
@@ -176,57 +177,61 @@ export default function RequestStaffPage() {
               </div>
             </div>
 
-           <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-neutral-500">
-            Location of Assignment
-          </h2>
-          <div className="mt-4 space-y-5">
             <div>
-              <label className={labelClass}>Address <span className="text-red-600">*</span></label>
+              <label className={labelClass}>
+                Company Address <span className="text-red-600">*</span>
+              </label>
+              <p className="mt-1 text-xs text-neutral-500">
+                Your business&apos;s own address, for our records.
+              </p>
               <input
                 type="text"
-                 required
-                value={form.location_address}
-                onChange={(e) =>
-                  update("location_address", e.target.value)
-                }
-                className={inputClass}
+                required
                 placeholder="Street address"
+                value={form.address}
+                onChange={(e) => update("address", e.target.value)}
+                className={inputClass}
               />
             </div>
+
             <div className="grid gap-5 sm:grid-cols-3">
               <div>
-                <label className={labelClass}>City</label>
+                <label className={labelClass}>
+                  City <span className="text-red-600">*</span>
+                </label>
                 <input
                   type="text"
-                  value={form.location_city}
-                  onChange={(e) => update("location_city", e.target.value)}
+                  required
+                  value={form.city}
+                  onChange={(e) => update("city", e.target.value)}
                   className={inputClass}
                 />
               </div>
               <div>
-                <label className={labelClass}>State</label>
+                <label className={labelClass}>
+                  State <span className="text-red-600">*</span>
+                </label>
                 <input
                   type="text"
-                  value={form.location_state}
-                  onChange={(e) =>
-                    update("location_state", e.target.value)
-                  }
+                  required
+                  value={form.state}
+                  onChange={(e) => update("state", e.target.value)}
                   className={inputClass}
                 />
               </div>
               <div>
-                <label className={labelClass}>ZIP</label>
+                <label className={labelClass}>
+                  ZIP <span className="text-red-600">*</span>
+                </label>
                 <input
                   type="text"
-                  value={form.location_zip}
-                  onChange={(e) => update("location_zip", e.target.value)}
+                  required
+                  value={form.zip}
+                  onChange={(e) => update("zip", e.target.value)}
                   className={inputClass}
                 />
               </div>
             </div>
-          </div>
-        </div>
           </div>
         </div>
 
@@ -342,11 +347,15 @@ export default function RequestStaffPage() {
           </div>
         </div>
 
-        {/* Location of Assignment */}
+        {/* Location of Assignment - where staff will actually work */}
         <div>
           <h2 className="text-sm font-semibold uppercase tracking-wider text-neutral-500">
             Location of Assignment
           </h2>
+          <p className="mt-1 text-xs text-neutral-500">
+            Where the staff will actually be working, if different from your
+            company address above.
+          </p>
           <div className="mt-4 space-y-5">
             <div>
               <label className={labelClass}>Address</label>
