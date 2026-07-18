@@ -10,6 +10,7 @@ export function SiteHeader() {
   const supabase = createClient();
   const [email, setEmail] = useState<string | null>(null);
   const [name, setName] = useState<string | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -28,7 +29,20 @@ export function SiteHeader() {
 
         if (profile?.first_name) {
           setName(`${profile.first_name} ${profile.last_name ?? ""}`.trim());
+        } else {
+          setName(null);
         }
+
+        const { data: adminCheck } = await supabase
+          .from("admins")
+          .select("id")
+          .eq("id", data.user.id)
+          .single();
+
+        setIsAdmin(!!adminCheck);
+      } else {
+        setName(null);
+        setIsAdmin(false);
       }
       setLoading(false);
     }
@@ -108,6 +122,15 @@ export function SiteHeader() {
                         {email}
                       </p>
                     </div>
+                    {isAdmin && (
+                      <Link
+                        href="/admin"
+                        onClick={() => setMenuOpen(false)}
+                        className="block px-4 py-2 text-sm font-medium text-neutral-700 hover:bg-neutral-50"
+                      >
+                        Admin Dashboard
+                      </Link>
+                    )}
                     <button
                       onClick={handleLogout}
                       className="block w-full px-4 py-2 text-left text-sm text-neutral-700 hover:bg-neutral-50"
