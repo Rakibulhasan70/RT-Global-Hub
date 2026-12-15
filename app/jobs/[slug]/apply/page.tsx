@@ -118,9 +118,12 @@ export default function ApplyPage() {
       documentUrl = docUrlData.publicUrl;
     }
 
+    // upsert, so the profile row is created if sign-up couldn't create it
+    // (for example when the account was confirmed by email first)
     const { error: profileError } = await supabase
       .from("candidates")
-      .update({
+      .upsert({
+        id: userId,
         first_name: firstName,
         last_name: lastName,
         address,
@@ -132,8 +135,7 @@ export default function ApplyPage() {
         phone,
         resume_url: resumeUrlData.publicUrl,
         document_url: documentUrl,
-      })
-      .eq("id", userId);
+      });
 
     if (profileError) {
       setError(profileError.message);
@@ -148,6 +150,12 @@ export default function ApplyPage() {
         candidate_id: userId,
         cover_note: coverNote,
       });
+
+    if (applicationError?.code === "23505") {
+      setAlreadyApplied(true);
+      setSubmitting(false);
+      return;
+    }
 
     if (applicationError) {
       setError(applicationError.message);

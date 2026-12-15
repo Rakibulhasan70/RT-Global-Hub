@@ -56,6 +56,12 @@ export default function NewJobPage() {
       slug,
     });
 
+    if (insertError?.code === "23505") {
+      setError("A job with this link already exists. Change the title slightly and try again.");
+      setSubmitting(false);
+      return;
+    }
+
     if (insertError) {
       setError(insertError.message);
       setSubmitting(false);

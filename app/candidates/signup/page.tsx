@@ -15,6 +15,7 @@ function SignupForm() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [needsConfirm, setNeedsConfirm] = useState(false);
 
   async function handleSignup(e: React.FormEvent) {
     e.preventDefault();
@@ -28,6 +29,14 @@ function SignupForm() {
 
     if (signupError) {
       setError(signupError.message);
+      setLoading(false);
+      return;
+    }
+
+    // With email confirmation on, there is no session yet: the profile row
+    // is created when the candidate applies, so just ask them to confirm.
+    if (data.user && !data.session) {
+      setNeedsConfirm(true);
       setLoading(false);
       return;
     }
@@ -46,6 +55,24 @@ function SignupForm() {
 
     router.push(redirectTo);
     router.refresh();
+  }
+
+  if (needsConfirm) {
+    return (
+      <main className="mx-auto max-w-md px-6 py-20 text-center">
+        <h1 className="text-3xl font-bold tracking-tight">Check your email</h1>
+        <p className="mt-4 text-neutral-600">
+          We sent a confirmation link to {email}. Open it, then log in to
+          continue your application.
+        </p>
+        <Link
+          href={`/candidates/login?redirect=${encodeURIComponent(redirectTo)}`}
+          className="mt-8 inline-block rounded-lg border border-orange-700 bg-orange-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-orange-800"
+        >
+          Go to log in
+        </Link>
+      </main>
+    );
   }
 
   return (
