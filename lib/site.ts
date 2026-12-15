@@ -6,7 +6,7 @@ export const company = {
   cityStateZip: "Lansdale, PA 19446",
   phoneDisplay: "(445) 306-4081",
   phoneHref: "tel:4453064081",
-  email: "shahadatbijoy6@gmail.com",
+  email: "admin@rtglobalhub.com",
   hours: "Mon–Fri, 9 AM–6 PM ET",
   hoursLong: "Monday–Friday, 9 AM–6 PM Eastern Time",
 };
