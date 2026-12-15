@@ -3,16 +3,9 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { categoryLabel, jobCategories } from "@/lib/site";
 
-const categories = [
-  "office-staffing",
-  "virtual-assistants",
-  "warehouse-labor",
-  "cleaning-maintenance",
-  "general-labor",
-  "administrative-support",
-  "logistics-support",
-];
+const categories: readonly string[] = jobCategories;
 
 export default function EditJobPage() {
   const { id } = useParams<{ id: string }>();
@@ -145,9 +138,12 @@ export default function EditJobPage() {
             onChange={(e) => update("service_category", e.target.value)}
             className={inputClass}
           >
-            {categories.map((c) => (
+            {(categories.includes(form.service_category)
+              ? categories
+              : [form.service_category, ...categories]
+            ).map((c) => (
               <option key={c} value={c}>
-                {c.replace(/-/g, " ")}
+                {categoryLabel(c)}
               </option>
             ))}
           </select>

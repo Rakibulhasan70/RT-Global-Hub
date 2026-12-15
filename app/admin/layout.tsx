@@ -7,7 +7,7 @@ export default function AdminLayout({
 }) {
   return (
     <div className="mx-auto flex max-w-7xl">
-      <aside className="sticky top-[73px] h-[calc(100vh-73px)] w-56 shrink-0 border-r border-neutral-200 px-4 py-10">
+      <aside className="sticky top-[77px] h-[calc(100vh-77px)] w-56 shrink-0 border-r border-neutral-200 px-4 py-10">
         <p className="px-3 text-xs font-semibold uppercase tracking-widest text-neutral-400">
           Admin Panel
         </p>

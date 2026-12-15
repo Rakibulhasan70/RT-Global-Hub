@@ -15,6 +15,7 @@ function SignupForm() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [needsConfirm, setNeedsConfirm] = useState(false);
 
   async function handleSignup(e: React.FormEvent) {
     e.preventDefault();
@@ -28,6 +29,14 @@ function SignupForm() {
 
     if (signupError) {
       setError(signupError.message);
+      setLoading(false);
+      return;
+    }
+
+    // With email confirmation on, there is no session yet: the profile row
+    // is created when the candidate applies, so just ask them to confirm.
+    if (data.user && !data.session) {
+      setNeedsConfirm(true);
       setLoading(false);
       return;
     }
@@ -48,9 +57,27 @@ function SignupForm() {
     router.refresh();
   }
 
+  if (needsConfirm) {
+    return (
+      <main className="mx-auto max-w-md px-6 py-20 text-center">
+        <h1 className="text-3xl font-bold tracking-tight">Check your email</h1>
+        <p className="mt-4 text-neutral-600">
+          We sent a confirmation link to {email}. Open it, then log in to
+          continue your application.
+        </p>
+        <Link
+          href={`/candidates/login?redirect=${encodeURIComponent(redirectTo)}`}
+          className="mt-8 inline-block rounded-lg border border-orange-700 bg-orange-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-orange-800"
+        >
+          Go to log in
+        </Link>
+      </main>
+    );
+  }
+
   return (
     <main className="mx-auto max-w-md px-6 py-20">
-      <p className="text-sm font-semibold uppercase tracking-widest text-amber-700">
+      <p className="text-[15px] font-semibold text-orange-700">
         Job Seekers
       </p>
       <h1 className="mt-3 text-3xl font-bold tracking-tight">
@@ -71,7 +98,7 @@ function SignupForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="mt-2 w-full border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
+            className="mt-2 w-full rounded-lg border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
           />
         </div>
         <div>
@@ -84,7 +111,7 @@ function SignupForm() {
             minLength={6}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="mt-2 w-full border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
+            className="mt-2 w-full rounded-lg border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
           />
         </div>
 
@@ -93,7 +120,7 @@ function SignupForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full border border-neutral-950 bg-neutral-950 px-6 py-3 text-sm font-medium text-white transition hover:bg-neutral-800 disabled:opacity-50"
+          className="w-full rounded-lg border border-neutral-950 bg-neutral-950 px-6 py-3 text-sm font-medium text-white transition hover:bg-neutral-800 disabled:opacity-50"
         >
           {loading ? "Creating account..." : "Create Account"}
         </button>

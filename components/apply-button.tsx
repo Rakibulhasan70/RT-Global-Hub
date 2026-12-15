@@ -44,7 +44,7 @@ export function ApplyButton({
 
   const applyUrl = `/jobs/${jobSlug}/apply`;
   const baseButton =
-    "inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium transition whitespace-nowrap";
+    "inline-flex items-center justify-center rounded-lg px-5 py-2.5 text-sm font-semibold transition whitespace-nowrap";
 
   if (loading) {
     return (
@@ -68,7 +68,7 @@ export function ApplyButton({
     return (
       <Link
         href={applyUrl}
-        className={`${baseButton} border border-neutral-950 bg-neutral-950 text-white hover:bg-neutral-800`}
+        className={`${baseButton} border border-orange-700 bg-orange-700 text-white hover:bg-orange-800`}
       >
         Apply Now
       </Link>
@@ -79,7 +79,7 @@ export function ApplyButton({
     <>
       <button
         onClick={() => setModalOpen(true)}
-        className={`${baseButton} border border-neutral-950 bg-neutral-950 text-white hover:bg-neutral-800`}
+        className={`${baseButton} border border-orange-700 bg-orange-700 text-white hover:bg-orange-800`}
       >
         Apply Now
       </button>
@@ -90,7 +90,7 @@ export function ApplyButton({
           onClick={() => setModalOpen(false)}
         >
           <div
-            className="w-full max-w-sm rounded-sm bg-white p-8 shadow-xl"
+            className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="text-xl font-bold tracking-tight">
@@ -104,7 +104,7 @@ export function ApplyButton({
                 href={`/candidates/signup?redirect=${encodeURIComponent(
                   applyUrl
                 )}`}
-                className="block border border-neutral-950 bg-neutral-950 px-6 py-3 text-center text-sm font-medium text-white transition hover:bg-neutral-800"
+                className="block rounded-lg border border-neutral-950 bg-neutral-950 px-6 py-3 text-center text-sm font-medium text-white transition hover:bg-neutral-800"
               >
                 Create Account
               </Link>
@@ -112,7 +112,7 @@ export function ApplyButton({
                 href={`/candidates/login?redirect=${encodeURIComponent(
                   applyUrl
                 )}`}
-                className="block border border-neutral-300 px-6 py-3 text-center text-sm font-medium text-neutral-700 transition hover:border-neutral-950 hover:text-neutral-950"
+                className="block rounded-lg border border-neutral-300 px-6 py-3 text-center text-sm font-medium text-neutral-700 transition hover:border-neutral-950 hover:text-neutral-950"
               >
                 Log In
               </Link>
