@@ -50,7 +50,7 @@ function SignupForm() {
 
   return (
     <main className="mx-auto max-w-md px-6 py-20">
-      <p className="text-sm font-semibold uppercase tracking-widest text-amber-700">
+      <p className="text-[15px] font-semibold text-orange-700">
         Job Seekers
       </p>
       <h1 className="mt-3 text-3xl font-bold tracking-tight">
@@ -71,7 +71,7 @@ function SignupForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="mt-2 w-full border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
+            className="mt-2 w-full rounded-lg border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
           />
         </div>
         <div>
@@ -84,7 +84,7 @@ function SignupForm() {
             minLength={6}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="mt-2 w-full border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
+            className="mt-2 w-full rounded-lg border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
           />
         </div>
 
@@ -93,7 +93,7 @@ function SignupForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full border border-neutral-950 bg-neutral-950 px-6 py-3 text-sm font-medium text-white transition hover:bg-neutral-800 disabled:opacity-50"
+          className="w-full rounded-lg border border-neutral-950 bg-neutral-950 px-6 py-3 text-sm font-medium text-white transition hover:bg-neutral-800 disabled:opacity-50"
         >
           {loading ? "Creating account..." : "Create Account"}
         </button>

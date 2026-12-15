@@ -175,7 +175,7 @@ export default function ApplyPage() {
 
   return (
     <main className="mx-auto max-w-2xl px-6 py-20">
-      <p className="text-sm font-semibold uppercase tracking-widest text-amber-700">
+      <p className="text-[15px] font-semibold text-orange-700">
         Apply
       </p>
       <h1 className="mt-3 text-3xl font-bold tracking-tight">
@@ -197,7 +197,7 @@ export default function ApplyPage() {
                 required
                 accept=".pdf,.doc,.docx"
                 onChange={(e) => setResumeFile(e.target.files?.[0] ?? null)}
-                className="mt-2 w-full border border-neutral-300 px-4 py-3 text-sm"
+                className="mt-2 w-full rounded-lg border border-neutral-300 px-4 py-3 text-sm"
               />
             </div>
             <div>
@@ -208,7 +208,7 @@ export default function ApplyPage() {
                 type="file"
                 accept=".pdf,.doc,.docx,.jpg,.png"
                 onChange={(e) => setDocumentFile(e.target.files?.[0] ?? null)}
-                className="mt-2 w-full border border-neutral-300 px-4 py-3 text-sm"
+                className="mt-2 w-full rounded-lg border border-neutral-300 px-4 py-3 text-sm"
               />
             </div>
           </div>
@@ -229,7 +229,7 @@ export default function ApplyPage() {
                   required
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
-                  className="mt-2 w-full border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
+                  className="mt-2 w-full rounded-lg border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
                 />
               </div>
               <div>
@@ -241,7 +241,7 @@ export default function ApplyPage() {
                   required
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
-                  className="mt-2 w-full border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
+                  className="mt-2 w-full rounded-lg border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
                 />
               </div>
             </div>
@@ -255,7 +255,7 @@ export default function ApplyPage() {
                 required
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                className="mt-2 w-full border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
+                className="mt-2 w-full rounded-lg border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
               />
             </div>
 
@@ -269,7 +269,7 @@ export default function ApplyPage() {
                   required
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  className="mt-2 w-full border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
+                  className="mt-2 w-full rounded-lg border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
                 />
               </div>
               <div>
@@ -281,7 +281,7 @@ export default function ApplyPage() {
                   required
                   value={country}
                   onChange={(e) => setCountry(e.target.value)}
-                  className="mt-2 w-full border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
+                  className="mt-2 w-full rounded-lg border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
                 />
               </div>
             </div>
@@ -296,7 +296,7 @@ export default function ApplyPage() {
                   required
                   value={state}
                   onChange={(e) => setState(e.target.value)}
-                  className="mt-2 w-full border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
+                  className="mt-2 w-full rounded-lg border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
                 />
               </div>
               <div>
@@ -308,7 +308,7 @@ export default function ApplyPage() {
                   required
                   value={zipCode}
                   onChange={(e) => setZipCode(e.target.value)}
-                  className="mt-2 w-full border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
+                  className="mt-2 w-full rounded-lg border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
                 />
               </div>
             </div>
@@ -330,7 +330,7 @@ export default function ApplyPage() {
                   required
                   value={mobile}
                   onChange={(e) => setMobile(e.target.value)}
-                  className="mt-2 w-full border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
+                  className="mt-2 w-full rounded-lg border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
                 />
               </div>
               <div>
@@ -342,7 +342,7 @@ export default function ApplyPage() {
                 
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="mt-2 w-full border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
+                  className="mt-2 w-full rounded-lg border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
                 />
               </div>
             </div>
@@ -357,7 +357,7 @@ export default function ApplyPage() {
             rows={4}
             value={coverNote}
             onChange={(e) => setCoverNote(e.target.value)}
-            className="mt-2 w-full border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
+            className="mt-2 w-full rounded-lg border border-neutral-300 px-4 py-3 text-sm focus:border-neutral-950 focus:outline-none"
             placeholder="Tell us why you're a good fit for this role."
           />
         </div>
@@ -367,7 +367,7 @@ export default function ApplyPage() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full border border-neutral-950 bg-neutral-950 px-6 py-3 text-sm font-medium text-white transition hover:bg-neutral-800 disabled:opacity-50"
+          className="w-full rounded-lg border border-neutral-950 bg-neutral-950 px-6 py-3 text-sm font-medium text-white transition hover:bg-neutral-800 disabled:opacity-50"
         >
           {submitting ? "Submitting..." : "Submit Application"}
         </button>

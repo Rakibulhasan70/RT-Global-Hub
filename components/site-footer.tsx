@@ -1,53 +1,92 @@
+import Image from "next/image";
+import Link from "next/link";
+import { company, services } from "@/lib/site";
+
+const companyLinks = [
+  { href: "/about", label: "About" },
+  { href: "/clients/request-staff", label: "Request Staff" },
+  { href: "/jobs", label: "Open Positions" },
+  { href: "/candidates/login", label: "Job Seeker Log In" },
+  { href: "/contact", label: "Contact" },
+];
+
+const legalLinks = [
+  { href: "/privacy", label: "Privacy Policy" },
+  { href: "/terms", label: "Terms of Use" },
+  { href: "/eeo", label: "EEO Statement" },
+  { href: "/accessibility", label: "Accessibility" },
+];
+
 export function SiteFooter() {
   return (
-    <footer className="border-t border-neutral-200 bg-neutral-950 text-neutral-400">
-      <div className="mx-auto max-w-6xl px-6 py-16">
-        <div className="grid gap-10 md:grid-cols-4">
+    <footer className="border-t border-neutral-200 bg-neutral-50 text-[15px] text-neutral-600">
+      <div className="mx-auto max-w-6xl px-6 pt-16">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <p className="text-lg font-bold text-white">RT GLOBAL HUB</p>
-            <p className="mt-3 text-sm leading-relaxed">
-              Staffing, workforce supply, and business support services for
-              growing companies.
+            <Link href="/" className="flex items-center gap-3 text-neutral-950">
+              <Image src="/logo.png" alt="" width={40} height={40} className="rounded-lg" />
+              <span className="font-heading text-lg font-bold">RT Global Hub</span>
+            </Link>
+            <p className="mt-4 leading-relaxed">
+              Staffing, workforce supply and business support services for growing companies.
             </p>
+            <p className="mt-3">Equal Opportunity Employer</p>
           </div>
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-white">
-              Company
-            </p>
-            <ul className="mt-3 space-y-2 text-sm">
-              <li><a href="/about" className="hover:text-white">About</a></li>
-              <li><a href="/services" className="hover:text-white">Services</a></li>
-              <li><a href="/jobs" className="hover:text-white">Open Positions</a></li>
+            <p className="font-heading font-semibold text-neutral-950">Services</p>
+            <ul className="mt-4 space-y-2.5">
+              {services.map((s) => (
+                <li key={s.name}>
+                  <Link href="/services" className="hover:text-neutral-950">
+                    {s.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-white">
-              Contact
-            </p>
-            <ul className="mt-3 space-y-2 text-sm">
-              <li>32 W 3rd St, Apt 2A</li>
-              <li>Lansdale, PA 19446</li>
+            <p className="font-heading font-semibold text-neutral-950">Company</p>
+            <ul className="mt-4 space-y-2.5">
+              {companyLinks.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="hover:text-neutral-950">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="font-heading font-semibold text-neutral-950">Contact</p>
+            <ul className="mt-4 space-y-2.5">
               <li>
-                <a href="tel:4453064081" className="hover:text-white">
-                  (445) 306-4081
+                {company.street}
+                <br />
+                {company.cityStateZip}
+              </li>
+              <li>
+                <a href={company.phoneHref} className="hover:text-neutral-950">
+                  {company.phoneDisplay}
                 </a>
               </li>
-           <li>
-  <a href="mailto:shahadatbijoy6@gmail.com" className="hover:text-white">
-    shahadatbijoy6@gmail.com
-  </a>
-</li>
+              <li>
+                <a href={`mailto:${company.email}`} className="break-all hover:text-neutral-950">
+                  {company.email}
+                </a>
+              </li>
+              <li>{company.hours}</li>
             </ul>
           </div>
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-white">
-              Hours
-            </p>
-            <p className="mt-3 text-sm">Mon – Fri, 9:00 AM – 6:00 PM EST</p>
-          </div>
         </div>
-        <div className="mt-12 border-t border-neutral-800 pt-6 text-xs">
-          © {new Date().getFullYear()} RT Global Hub LLC. All rights reserved.
+        <div className="mt-12 flex flex-wrap justify-between gap-x-6 gap-y-3 border-t border-neutral-200 py-6 text-sm">
+          <span>© {new Date().getFullYear()} {company.name}. All rights reserved.</span>
+          <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2">
+            {legalLinks.map((l) => (
+              <Link key={l.href} href={l.href} className="hover:text-neutral-950">
+                {l.label}
+              </Link>
+            ))}
+          </nav>
         </div>
       </div>
     </footer>
