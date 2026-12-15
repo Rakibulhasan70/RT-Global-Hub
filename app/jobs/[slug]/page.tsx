@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { ApplyButton } from "@/components/apply-button";
+import { categoryLabel } from "@/lib/site";
 
 export default async function JobDetailPage({
   params,
@@ -33,7 +34,7 @@ export default async function JobDetailPage({
 
       <div className="mt-8 border-b border-neutral-200 pb-8">
         <p className="text-[15px] font-semibold capitalize text-orange-700">
-          {job.service_category?.replace(/-/g, " ")}
+          {job.service_category ? categoryLabel(job.service_category) : null}
         </p>
         <h1 className="mt-3 text-4xl font-bold tracking-tight">
           {job.title}

@@ -3,16 +3,9 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { categoryLabel, jobCategories } from "@/lib/site";
 
-const categories = [
-  "office-staffing",
-  "virtual-assistants",
-  "warehouse-labor",
-  "cleaning-maintenance",
-  "general-labor",
-  "administrative-support",
-  "logistics-support",
-];
+const categories: readonly string[] = jobCategories;
 
 function slugify(text: string) {
   return text
@@ -49,7 +42,14 @@ export default function NewJobPage() {
     setError("");
     setSubmitting(true);
 
-    const slug = slugify(form.title);
+    const baseSlug = slugify(form.title) || "job";
+    const { data: taken } = await supabase
+      .from("jobs")
+      .select("slug")
+      .like("slug", `${baseSlug}%`);
+    const used = new Set((taken ?? []).map((j: { slug: string }) => j.slug));
+    let slug = baseSlug;
+    for (let n = 2; used.has(slug); n++) slug = `${baseSlug}-${n}`;
 
     const { error: insertError } = await supabase.from("jobs").insert({
       ...form,
@@ -105,7 +105,7 @@ export default function NewJobPage() {
           >
             {categories.map((c) => (
               <option key={c} value={c}>
-                {c.replace(/-/g, " ")}
+                {categoryLabel(c)}
               </option>
             ))}
           </select>

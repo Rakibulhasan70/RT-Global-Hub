@@ -30,13 +30,14 @@ export default function ApplyPage() {
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [alreadyApplied, setAlreadyApplied] = useState(false);
 
   useEffect(() => {
     async function init() {
       const { data: userData } = await supabase.auth.getUser();
 
       if (!userData.user) {
-        router.push(`/candidates/login`);
+        router.push(`/candidates/login?redirect=${encodeURIComponent(`/jobs/${slug}/apply`)}`);
         return;
       }
       setUserId(userData.user.id);
@@ -53,10 +54,23 @@ export default function ApplyPage() {
         return;
       }
       setJob(jobData);
+
+      const { data: existing } = await supabase
+        .from("applications")
+        .select("id")
+        .eq("job_id", jobData.id)
+        .eq("candidate_id", userData.user.id)
+        .maybeSingle();
+      if (existing) setAlreadyApplied(true);
+
       setChecking(false);
     }
     init();
   }, [slug]);
+
+  function safeName(name: string) {
+    return name.replace(/[^a-zA-Z0-9._-]+/g, "_").slice(-100);
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -70,7 +84,7 @@ export default function ApplyPage() {
 
     setSubmitting(true);
 
-    const resumePath = `${userId}/resume-${Date.now()}-${resumeFile.name}`;
+    const resumePath = `${userId}/resume-${Date.now()}-${safeName(resumeFile.name)}`;
     const { error: resumeUploadError } = await supabase.storage
       .from("candidate-files")
       .upload(resumePath, resumeFile);
@@ -87,7 +101,7 @@ export default function ApplyPage() {
 
     let documentUrl: string | null = null;
     if (documentFile) {
-      const docPath = `${userId}/document-${Date.now()}-${documentFile.name}`;
+      const docPath = `${userId}/document-${Date.now()}-${safeName(documentFile.name)}`;
       const { error: docUploadError } = await supabase.storage
         .from("candidate-files")
         .upload(docPath, documentFile);
@@ -149,6 +163,25 @@ export default function ApplyPage() {
     return (
       <main className="mx-auto max-w-2xl px-6 py-20">
         <p className="text-neutral-600">Loading...</p>
+      </main>
+    );
+  }
+
+  if (alreadyApplied && !submitted) {
+    return (
+      <main className="mx-auto max-w-2xl px-6 py-20 text-center">
+        <h1 className="text-3xl font-bold tracking-tight">
+          You already applied
+        </h1>
+        <p className="mt-4 text-neutral-600">
+          Your application for {job?.title} is already with us.
+        </p>
+        <Link
+          href="/jobs"
+          className="mt-8 inline-block rounded-lg border border-orange-700 bg-orange-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-orange-800"
+        >
+          View other positions
+        </Link>
       </main>
     );
   }

@@ -104,3 +104,20 @@ export const serviceCategories = [
   "Business support",
   "Facility services",
 ] as const;
+
+/** Values saved in the jobs.service_category column. Keep existing values unchanged. */
+export const jobCategories = [
+  "office-staffing",
+  "virtual-assistants",
+  "it-services",
+  "warehouse-labor",
+  "cleaning-maintenance",
+  "general-labor",
+  "administrative-support",
+  "logistics-support",
+] as const;
+
+export function categoryLabel(value: string) {
+  if (value === "it-services") return "IT services";
+  return value.replace(/-/g, " ");
+}
