@@ -70,8 +70,8 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
-                <a href={`mailto:${company.footerEmail}`} className="break-all hover:text-neutral-950">
-                  {company.footerEmail}
+                <a href={`mailto:${company.email}`} className="break-all hover:text-neutral-950">
+                  {company.email}
                 </a>
               </li>
               <li>{company.hours}</li>
